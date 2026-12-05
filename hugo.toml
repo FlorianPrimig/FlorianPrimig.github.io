@@ -41,6 +41,7 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
   cvUpdated = "October 2026"
   email = "florian.primig@ifkw.lmu.de"
   interests = [
+    "Knowledge in times of AI",
     "Digital publics & democracy",
     "Platforms & algorithms",
     "Counter-knowledge",
