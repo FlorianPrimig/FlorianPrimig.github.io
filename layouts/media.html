@@ -2,7 +2,7 @@
 {{ partial "pagehead.html" (dict "page" .) }}
 {{- with site.Params.mediaPhoto }}
 <figure class="media-photo">
-  <img src="{{ . | relURL }}" alt="{{ site.Params.shortName }} giving a talk" loading="lazy" width="600" height="401">
+  <img src="{{ . | relURL }}" alt="{{ site.Params.shortName }} giving a talk" loading="lazy" width="1600" height="1291">
   {{ with site.Params.mediaPhotoCaption }}<figcaption>{{ . }}</figcaption>{{ end }}
 </figure>
 {{- end }}
