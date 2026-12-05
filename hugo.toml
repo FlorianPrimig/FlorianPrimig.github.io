@@ -1,0 +1,116 @@
+# ------------------------------------------------------------------
+#  Site settings – this is the main file you edit for your details.
+#  After pushing to GitHub, the site rebuilds automatically.
+# ------------------------------------------------------------------
+
+# Your final address (the build on GitHub sets it automatically as well).
+baseURL = "https://www.florian-primig.de/"
+locale = "en"
+title = "Dr. Florian Primig"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section", "rss"]
+
+# Extra plain-text file /llms.txt: a short profile for AI search tools
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ["html", "llms"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  name = "Dr. Florian Primig"
+  shortName = "Florian Primig"
+  role = "Research Associate in Media and Communication"
+  affiliation = "LMU Munich"
+  affiliationLong = "Department of Media and Communication, LMU Munich"
+  # Shown in Google results for the start page (about 150 characters).
+  description = "Dr. Florian Primig is a communication researcher at LMU Munich studying platforms, misinformation, counter-knowledge, the far right online, and digital activism."
+  # Your photo: static/images/profile.jpg (square). Leave empty ("") to show initials.
+  photo = "images/profile.jpg"
+  initials = "FP"
+  # Put your CV PDF at static/files/CV_Florian_Primig.pdf to enable the download button.
+  # Photo at the top of the Media page. Delete these two lines to remove it.
+  mediaPhoto = "images/talk-altoetting-2026.jpg"
+  mediaPhotoCaption = "Talk at the Zukunftsforum Perspektivwechsel, Altötting, February 2026. Photo: Tom Bauer / Stadt Altötting"
+  cvPdf = "files/CV_Florian_Primig.pdf"
+  cvUpdated = "October 2026"
+  email = "florian.primig@ifkw.lmu.de"
+  interests = [
+    "Digital publics & democracy",
+    "Platforms & algorithms",
+    "Counter-knowledge",
+    "Mis- & disinformation",
+    "Far-right communication",
+    "Digital activism",
+    "Media trust",
+    "TikTok & platform cultures",
+  ]
+  # General topics for search engines and AI tools (not shown on the page).
+  # Topics of single papers, talks and courses go into their own "topics:" line
+  # in the data files; they are added here automatically.
+  keywords = [
+    "communication science", "political communication", "epistemic authority",
+    "artificial intelligence", "knowledge orders", "far right", "conspiracy theories",
+  ]
+
+  # Profile links shown under your name. Delete or add lines as you like.
+  # icon: one of mail, uni, orcid, linkedin, researchgate, scholar, bluesky, weizenbaum, github
+  [[params.links]]
+    label = "E-Mail"
+    icon = "mail"
+    url = "mailto:florian.primig@ifkw.lmu.de"
+  [[params.links]]
+    label = "LMU"
+    icon = "uni"
+    url = "https://www.sw.lmu.de/ifkw/en/department/people-contacts-and-organization/people-at-the-ifkw/contact-page/florian-primig-38b3cb0a.html"
+  [[params.links]]
+    label = "ORCID"
+    icon = "orcid"
+    url = "https://orcid.org/0000-0002-2034-4367"
+  [[params.links]]
+    label = "LinkedIn"
+    icon = "linkedin"
+    url = "https://www.linkedin.com/in/florian-primig/"
+  [[params.links]]
+    label = "ResearchGate"
+    icon = "researchgate"
+    url = "https://www.researchgate.net/profile/Florian-Primig-2"
+  [[params.links]]
+    label = "Weizenbaum"
+    icon = "weizenbaum"
+    url = "https://www.weizenbaum-institut.de/en/portrait/p/florian-primig/"
+  # [[params.links]]
+  #   label = "Google Scholar"
+  #   icon = "scholar"
+  #   url = "https://scholar.google.com/citations?user=XXXX"
+
+[menus]
+  [[menus.main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 10
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 20
+  [[menus.main]]
+    name = "Presentations"
+    pageRef = "/presentations"
+    weight = 30
+  [[menus.main]]
+    name = "Teaching"
+    pageRef = "/teaching"
+    weight = 40
+  [[menus.main]]
+    name = "Media"
+    pageRef = "/media"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60

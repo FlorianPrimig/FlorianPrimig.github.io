@@ -1,0 +1,88 @@
+# Publications. Newest first within each group.
+# Your own name in **bold**. Journal/book in *italics*.
+# Fields: authors, year, title, outlet, doi, and optionally:
+#   oa: true                         -> green "Open Access" button (article is free at the publisher)
+#   pdf: "files/papers/NAME.pdf"     -> "PDF" button (upload your accepted manuscript to static/files/papers/)
+#   preprint: "https://..."          -> "Preprint" button
+#   url, note
+#   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+
+- group: Preprints
+  items:
+    - authors: "**Primig, F.**, & Göths, S."
+      year: 2026
+      title: "Unassessable epistemic authority: Generative AI and technogarchy as an ownership-based epistemic regime"
+      outlet: "*SocArXiv*"
+      preprint: "https://doi.org/10.31235/osf.io/mcez6_v1"
+      topics: ["epistemic authority", "generative AI", "AI and knowledge", "Big Tech power", "technogarchy"]
+
+- group: Journal Articles (peer-reviewed)
+  items:
+    - authors: "Farag, T., **Primig, F.**, & Badr, H."
+      year: 2026
+      title: "Algorithmic censorship, power, and resistance in the Arab region: A case study of pro-Palestinian content"
+      outlet: "*Communication, Culture & Critique, 19*(1), 74–91"
+      doi: "10.1093/ccc/tcag003"
+      topics: ["algorithmic censorship", "content moderation", "Palestine", "resistance"]
+    - authors: "**Primig, F.**, & Lück-Benz, J."
+      year: 2025
+      title: "Online monitoring activism: Civic surveillance practices as a reaction to the rise of the far-right in the COVID-19 pandemic"
+      outlet: "*Information, Communication & Society, 28*(12), 2062–2080"
+      doi: "10.1080/1369118X.2024.2406817"
+      preprint: "https://doi.org/10.17169/refubium-45192"
+      topics: ["online monitoring activism", "civic surveillance", "far right", "digital activism"]
+    - authors: "**Primig, F.**"
+      year: 2025
+      title: "The epistemic crisis and the rise of the far right: Toward a conceptualization of counter-knowledge orders in digital knowledge society"
+      outlet: "*Publizistik, 70*(1–2), 23–45"
+      doi: "10.1007/s11616-025-00887-6"
+      oa: true
+      topics: ["epistemic crisis", "counter-knowledge orders", "far right"]
+    - authors: "Weiß, A.-N., **Primig, F.**, & Szabó, H. D."
+      year: 2025
+      title: "‘Eyo, mixed girl check’: The commodification of embodied performance in the #mixedgirlcheck trend on TikTok"
+      outlet: "*Platforms & Society, 2*, 1–13"
+      doi: "10.1177/29768624251332482"
+      oa: true
+    - authors: "**Primig, F.**"
+      year: 2024
+      title: "The influence of media trust and normative role expectations on the credibility of fact checkers"
+      outlet: "*Journalism Practice, 18*(5), 1137–1157 (online first 2022)"
+      doi: "10.1080/17512786.2022.2080102"
+      topics: ["media trust", "fact-checking", "credibility"]
+    - authors: "**Primig, F.**, & Fröschl, F."
+      year: 2024
+      title: "Introducing the FROG tool for gathering Telegram data"
+      outlet: "*Mobile Media & Communication, 12*(2), 449–453"
+      doi: "10.1177/20501579241244973"
+    - authors: "**Primig, F.**"
+      year: 2024
+      title: "Thinking different as an act of resistance: Reconceptualizing the German protests in the COVID-19 pandemic as an emergent counter-knowledge order"
+      outlet: "*Discourse & Society, 35*(4), 481–498"
+      doi: "10.1177/09579265241231593"
+    - authors: "**Primig, F.**, Szabó, H. D., & Lacasa, P."
+      year: 2023
+      title: "Remixing war: An analysis of the reimagination of the Russian–Ukraine war on TikTok"
+      outlet: "*Frontiers in Political Science, 5*, 1085149"
+      doi: "10.3389/fpos.2023.1085149"
+      oa: true
+
+- group: Book Chapters
+  items:
+    - authors: "Neuberger, C., & **Primig, F.**"
+      year: 2026
+      title: "Die Corona-Pandemie als Krise in der digitalen Öffentlichkeit [The COVID-19 pandemic as a crisis in the digital public sphere]"
+      outlet: "In F. Brand, H.-J. Bucher, & A. Schulze (Eds.), *Handbuch Krisenkommunikation in der Pandemie*. Springer VS"
+      doi: "10.1007/978-3-658-47239-9_21-1"
+    - authors: "**Primig, F.**, & Litvinenko, A."
+      year: 2026
+      title: "Between witness and combatant: The role of citizens in reporting platformed war"
+      outlet: "In S. Allan & E. Thorson (Eds.), *Citizen journalism: Global perspectives* (Vol. 3, pp. 149–162). Peter Lang"
+
+- group: Dissertation
+  items:
+    - authors: "**Primig, F.**"
+      year: 2026
+      title: "Contested knowledge: The rise of counter-knowledge orders in the digital knowledge society. Toward a critical understanding of counter-knowledge in times of epistemic instability"
+      outlet: "Doctoral dissertation, Freie Universität Berlin"
+      url: "https://refubium.fu-berlin.de/handle/fub188/51018"
