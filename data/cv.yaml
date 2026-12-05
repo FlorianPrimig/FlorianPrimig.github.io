@@ -87,7 +87,7 @@
   items:
     - date: "Methods"
       title: ""
-      detail: "R (preferred), Python, SPSS, MAXQDA, NVivo"
+      detail: "R (preferred), Python, SPSS, OpenQDA, MAXQDA, NVivo, qualitative & quantitative/computational methods, mixed methods"
     - date: "Languages"
       title: ""
       detail: "German (native), English (C1), Portuguese (A2)"
