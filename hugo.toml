@@ -84,10 +84,10 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
     label = "Weizenbaum"
     icon = "weizenbaum"
     url = "https://www.weizenbaum-institut.de/en/portrait/p/florian-primig/"
-  # [[params.links]]
-  #   label = "Google Scholar"
-  #   icon = "scholar"
-  #   url = "https://scholar.google.com/citations?user=XXXX"
+  [[params.links]]
+    label = "Google Scholar"
+    icon = "scholar"
+    url = "https://scholar.google.com/citations?user=Sw1x9YQAAAAJ"
 
 [menus]
   [[menus.main]]
