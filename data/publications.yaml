@@ -5,6 +5,7 @@
 #   pdf: "files/papers/NAME.pdf"     -> "PDF" button (upload your accepted manuscript to static/files/papers/)
 #   preprint: "https://..."          -> "Preprint" button
 #   url, note
+#   featured: true                   -> shown under "Selected publications" on the start page (up to 3)
 #   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
 
 - group: Preprints
@@ -12,6 +13,7 @@
     - authors: "**Primig, F.**, & Göths, S."
       year: 2026
       title: "Unassessable epistemic authority: Generative AI and technogarchy as an ownership-based epistemic regime"
+      featured: true
       outlet: "*SocArXiv*"
       preprint: "https://doi.org/10.31235/osf.io/mcez6_v1"
       topics: ["epistemic authority", "generative AI", "AI and knowledge", "Big Tech power", "technogarchy"]
@@ -27,6 +29,7 @@
     - authors: "**Primig, F.**, & Lück-Benz, J."
       year: 2025
       title: "Online monitoring activism: Civic surveillance practices as a reaction to the rise of the far-right in the COVID-19 pandemic"
+      featured: true
       outlet: "*Information, Communication & Society, 28*(12), 2062–2080"
       doi: "10.1080/1369118X.2024.2406817"
       preprint: "https://doi.org/10.17169/refubium-45192"
@@ -34,6 +37,7 @@
     - authors: "**Primig, F.**"
       year: 2025
       title: "The epistemic crisis and the rise of the far right: Toward a conceptualization of counter-knowledge orders in digital knowledge society"
+      featured: true
       outlet: "*Publizistik, 70*(1–2), 23–45"
       doi: "10.1007/s11616-025-00887-6"
       oa: true
