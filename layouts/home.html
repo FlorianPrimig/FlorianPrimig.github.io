@@ -29,10 +29,13 @@
 
 <section class="cards">
   <div class="card">
-    <h2 class="label">Recent publications</h2>
+    <h2 class="label">Selected publications</h2>
     <ul class="mini">
       {{- $all := slice }}
       {{- range hugo.Data.publications }}{{ $all = $all | append .items }}{{ end }}
+      {{- /* Entries marked "featured: true" in data/publications.yaml are shown here; without any, the first three */}}
+      {{- $featured := where $all "featured" true }}
+      {{- if $featured }}{{ $all = $featured }}{{ end }}
       {{- range first 3 $all }}
       {{- $link := "" }}{{ with .doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
       {{- if and (not $link) .preprint }}{{ $link = .preprint }}{{ end }}
