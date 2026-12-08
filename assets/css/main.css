@@ -298,6 +298,31 @@ a:hover { color: var(--accent); }
 .section > .label { font-size: 1rem; }
 .card .more { color: var(--ink); }
 
+
+/* ---------- Dissertation (start page band + page) ---------- */
+.diss-band { border-top: 2px solid var(--line); border-bottom: 1px solid var(--line); padding: 2.2rem 0 2.4rem; margin: 3rem 0; }
+.diss-band-title { font: 500 clamp(1.9rem, 4.4vw, 2.8rem)/1.02 var(--serif); letter-spacing: -.025em; margin: .55rem 0 .35rem; }
+.diss-band-title a { color: inherit; text-decoration: none; }
+.diss-band-title a:hover { color: var(--accent); }
+.diss-band-sub { font: italic 400 1.2rem/1.4 var(--serif); color: var(--ink-2); margin: 0 0 1rem; }
+.diss-band-teaser { font: 400 1.12rem/1.6 var(--serif); max-width: 42rem; margin: 0 0 1.1rem; }
+.diss-band-links { display: flex; flex-wrap: wrap; gap: .3rem .7rem; margin: 0; font-size: .97rem; }
+.diss-band-links span { color: var(--muted); }
+.diss-page { max-width: 46rem; padding: 3.5rem 0 4rem; }
+.diss-head { border-bottom: 2px solid var(--line); padding-bottom: 1.8rem; margin-bottom: 2rem; }
+.diss-head h1 { font: 500 clamp(2.6rem, 6.5vw, 4.4rem)/.98 var(--serif); letter-spacing: -.03em; margin: .6rem 0 .6rem; }
+.diss-sub { font: 400 1.4rem/1.3 var(--serif); margin: 0 0 .3rem; }
+.diss-sub2 { font: italic 400 1.12rem/1.4 var(--serif); color: var(--ink-2); margin: 0; }
+.diss-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 1.6rem 0 0; }
+.diss-actions .btn { background: var(--ink); color: var(--bg); text-decoration: none; }
+.diss-biblio { display: grid; grid-template-columns: 8rem 1fr; gap: .45rem 1rem; margin: 2.4rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .95rem; }
+.diss-biblio dt { color: var(--muted); }
+.diss-biblio dd { margin: 0; }
+.diss-cite { margin-top: 2.2rem; padding-left: 1rem; border-left: 2px solid var(--accent); font-size: .95rem; }
+.diss-cite p { margin: .35rem 0 0; }
+.diss-note { color: var(--muted); font-size: .88rem; }
+@media (max-width: 760px) { .diss-biblio { grid-template-columns: 1fr; gap: .05rem; } .diss-biblio dd { margin-bottom: .55rem; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .wrap { padding: 0 1.25rem; }
