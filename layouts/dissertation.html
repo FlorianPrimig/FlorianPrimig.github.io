@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $p := .Params }}
+{{- $hasPdf := and $p.pdf (fileExists (printf "static/%s" $p.pdf)) }}
+<article class="diss-page">
+  <header class="diss-head">
+    <p class="label">Dissertation · {{ $p.institution }} · {{ $p.year }}</p>
+    <h1>{{ $p.heading }}</h1>
+    <p class="diss-sub">{{ $p.subtitle }}</p>
+    <p class="diss-sub2">{{ $p.subtitle2 }}</p>
+    <p class="diss-actions">
+      {{- if $hasPdf }}<a class="btn" href="{{ $p.pdf | relURL }}" download>Download PDF</a>{{ end }}
+      {{- with $p.doi }}<a class="diss-link" href="https://doi.org/{{ . }}">Official version on Refubium ↗</a>{{ end }}
+    </p>
+  </header>
+
+  <div class="prose diss-text">{{ .Content }}</div>
+
+  <dl class="diss-biblio">
+    <dt>Author</dt><dd>{{ site.Params.name }}</dd>
+    <dt>Institution</dt><dd>{{ $p.institution }}, Department of Political and Social Sciences</dd>
+    <dt>Supervisors</dt><dd>{{ $p.supervisors }}</dd>
+    <dt>Accepted</dt><dd>{{ $p.accepted }}</dd>
+    <dt>Extent</dt><dd>{{ $p.pages }}</dd>
+    <dt>Language</dt><dd>{{ $p.language }}</dd>
+    {{- with $p.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
+    {{- with $p.urn }}<dt>URN</dt><dd>{{ . }}</dd>{{ end }}
+  </dl>
+
+  <div class="diss-cite">
+    <p class="label">How to cite</p>
+    <p>Primig, F. ({{ $p.year }}). <em>{{ $p.heading }}: {{ $p.subtitle }}. {{ $p.subtitle2 }}</em> [Doctoral dissertation, {{ $p.institution }}]. https://doi.org/{{ $p.doi }}</p>
+    {{- if $hasPdf }}<p class="diss-note">The PDF on this page is a typeset edition of the dissertation. Please cite the official version on Refubium.</p>{{ end }}
+  </div>
+</article>
+{{ end }}

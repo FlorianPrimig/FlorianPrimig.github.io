@@ -27,6 +27,19 @@
   </div>
 </section>
 
+{{- with site.GetPage "/dissertation" }}{{ $d := .Params }}
+<section class="diss-band">
+  <p class="label">Dissertation · {{ $d.year }}</p>
+  <h2 class="diss-band-title"><a href="{{ .RelPermalink }}">{{ $d.heading }}</a></h2>
+  <p class="diss-band-sub">{{ $d.subtitle }}</p>
+  <p class="diss-band-teaser">{{ $d.teaser }}</p>
+  <p class="diss-band-links">
+    <a href="{{ .RelPermalink }}">About the dissertation</a>
+    {{- if and $d.pdf (fileExists (printf "static/%s" $d.pdf)) }}<span aria-hidden="true">·</span><a href="{{ $d.pdf | relURL }}" download>Download PDF</a>{{ end }}
+  </p>
+</section>
+{{- end }}
+
 <section class="cards">
   <div class="card">
     <h2 class="label">Selected publications</h2>
