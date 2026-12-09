@@ -1,6 +1,10 @@
 # Media appearances and science communication (newest first).
 # Fields: date, outlet, topic, url (optional), kind (optional)
-
+- date: "12/2026"
+  outlet: "taff (ProSieben)"
+  kind: "TV"
+  topic: "News avoidance: tips for a healthier relationship with the news (from 6:40)"
+  url: "https://www.joyn.de/play/serien/taff/2026-234-xmas-knigge"
 - date: "03/2026"
   outlet: "Passauer Neue Presse"
   kind: "Interview"
