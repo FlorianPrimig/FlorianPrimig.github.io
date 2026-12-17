@@ -41,6 +41,8 @@ Jede Datei kannst du direkt auf github.com bearbeiten: Datei anklicken, auf den 
 
 **CV als PDF:** Lade die Datei als `static/files/CV_Florian_Primig.pdf` hoch. Auf der CV-Seite erscheint dann automatisch ein Download-Button.
 
+**Direktlinks auf der Kontaktseite:** Presseanfrage, Abschlussarbeit und Vortrag stehen in `data/contact.yaml`, jeweils auf Englisch und Deutsch (`_de`). Bei `hint` und `hint_de` kannst du zum Beispiel ergänzen, dass du gerade nur begrenzt Plätze für Abschlussarbeiten hast.
+
 ## Deutsch und Englisch
 
 Englisch liegt unter `florian-primig.de/`, Deutsch unter `florian-primig.de/de/`. Der Umschalter EN / DE oben führt immer zur selben Seite in der anderen Sprache.

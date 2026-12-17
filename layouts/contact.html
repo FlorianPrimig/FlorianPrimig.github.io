@@ -5,10 +5,41 @@
   <div class="card">
     <p class="label" style="margin-bottom:.8rem">E-Mail</p>
     <p class="big"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <p class="copy-row"><button type="button" class="copy-mail" data-copy="{{ site.Params.email }}" data-done="{{ T "copied" }}" data-fail="{{ T "copyFail" }}" hidden>{{ T "copyMail" }}</button><span class="copy-status" role="status"></span></p>
   </div>
   <div class="card">
     <p class="label" style="margin-bottom:.8rem">{{ T "office" }}</p>
     <p>{{ T "department" }}<br>{{ site.Params.affiliation }}<br>Oettingenstr. 67<br>{{ T "city" }}</p>
   </div>
 </div>
+{{- $de := eq site.Language.Lang "de" }}
+{{- with hugo.Data.contact }}
+<section class="topics">
+  <h2 class="label">{{ T "topicsTitle" }}</h2>
+  <p class="topics-note">{{ T "topicsNote" }}</p>
+  <ul>
+  {{- range . }}
+    {{- $t := cond $de (.title_de | default .title) .title }}{{ $h := cond $de (.hint_de | default .hint) .hint }}{{ $s := cond $de (.subject_de | default .subject) .subject }}{{ $b := cond $de (.body_de | default .body) .body }}
+    {{- $q := printf "subject=%s&body=%s" (replace (urlquery $s) "+" "%20") (replace (urlquery (printf "\r\n\r\n%s\r\n" (delimit $b "\r\n"))) "+" "%20") }}
+    <li><a href="{{ printf "mailto:%s?%s" site.Params.email $q | safeURL }}"><span class="t">{{ $t }}</span><span class="h">{{ $h }}</span></a></li>
+  {{- end }}
+  </ul>
+</section>
+{{- end }}
+<script>
+  // Copies the e-mail address; the button only appears if the browser runs this script
+  (function () {
+    var b = document.querySelector('.copy-mail'); if (!b) return;
+    var status = document.querySelector('.copy-status'), timer; b.hidden = false;
+    function say(t) { status.textContent = t; clearTimeout(timer); timer = setTimeout(function () { status.textContent = ''; }, 4000); }
+    function fail() { // not allowed to copy: select the address instead
+      var r = document.createRange(); r.selectNodeContents(document.querySelector('.contact-grid .big a'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r); say(b.dataset.fail);
+    }
+    b.addEventListener('click', function () {
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(b.dataset.copy).then(function () { say(b.dataset.done); }, fail);
+    });
+  })();
+</script>
 {{ end }}

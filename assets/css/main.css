@@ -446,3 +446,23 @@ a:hover { color: var(--accent); }
 @keyframes frog-flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
 @keyframes frog-gulp { 0%, 54% { transform: scale(1); } 58% { transform: scale(1.12, 1.18); } 64%, 100% { transform: scale(1); } }
 @keyframes frog-watch { 0%, 70% { transform: scaleY(1); } 73% { transform: scaleY(.1); } 76%, 100% { transform: scaleY(1); } }
+
+/* ---------- Contact: copy button ---------- */
+.contact-grid .card .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .7rem 0 0; min-height: 2.4rem; }
+.copy-mail { font: 500 .92rem/1.2 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 2px; padding: .6rem .9rem; cursor: pointer; }
+.copy-mail[hidden] { display: none; }
+.copy-mail:hover { border-color: var(--accent); color: var(--accent); }
+.copy-status { font-size: .9rem; color: var(--accent); }
+
+.contact-grid { padding-bottom: 3rem; }
+.topics { padding-bottom: 4rem; }
+.topics h2 { margin: 0 0 .25rem; }
+.topics-note { margin: 0 0 1rem; font-size: .95rem; color: var(--muted); }
+.topics ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.topics li { border-top: 1px solid var(--rule); }
+.topics li a { display: grid; grid-template-columns: 15rem 1fr auto; gap: .2rem 1.25rem; align-items: baseline; padding: 1rem 0; color: var(--ink); text-decoration: none; }
+.topics li a::after { content: "→"; color: var(--accent); }
+.topics .t { font: 600 1.08rem/1.35 var(--serif); }
+.topics .h { font-size: .95rem; color: var(--ink-2); }
+.topics a:hover .t { color: var(--accent); }
+@media (max-width: 760px) { .topics li a { grid-template-columns: 1fr auto; } .topics .h { grid-column: 1; } .topics li a::after { grid-row: 1 / span 2; grid-column: 2; align-self: center; } }

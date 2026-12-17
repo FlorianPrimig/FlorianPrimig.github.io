@@ -1,0 +1,29 @@
+# Direct links on the contact page. A click opens an e-mail with subject and prompts.
+# Fields: title, hint (text next to it), subject, body (prompts in the e-mail).
+#   Deutsch: the same fields ending in _de. Without them, the English text is shown.
+# To hide a line, delete its entry (from "- title" up to the next "- title").
+
+- title: "Media inquiries"
+  title_de: "Presseanfrage"
+  hint: "Outlet, topic, and your deadline"
+  hint_de: "Medium, Thema und Ihre Frist"
+  subject: "Media inquiry: "
+  subject_de: "Presseanfrage: "
+  body: ["Outlet:", "Topic / questions:", "Deadline:", "Phone for a call back:"]
+  body_de: ["Medium:", "Thema / Fragen:", "Frist:", "Telefon für Rückruf:"]
+- title: "Thesis supervision"
+  title_de: "Abschlussarbeit"
+  hint: "Your idea in a few sentences, degree program, and planned start"
+  hint_de: "Ihre Idee in ein paar Sätzen, Studiengang und geplanter Beginn"
+  subject: "Thesis inquiry: "
+  subject_de: "Anfrage Abschlussarbeit: "
+  body: ["Degree program (BA/MA):", "Topic or idea:", "Possible method:", "Planned start:"]
+  body_de: ["Studiengang (BA/MA):", "Thema oder Idee:", "Mögliche Methode:", "Geplanter Beginn:"]
+- title: "Talk or workshop"
+  title_de: "Vortrag oder Workshop"
+  hint: "Occasion, date, place, and audience"
+  hint_de: "Anlass, Termin, Ort und Publikum"
+  subject: "Invitation: "
+  subject_de: "Einladung: "
+  body: ["Occasion:", "Date and place (or online):", "Audience:", "Topic:"]
+  body_de: ["Anlass:", "Termin und Ort (oder online):", "Publikum:", "Thema:"]
