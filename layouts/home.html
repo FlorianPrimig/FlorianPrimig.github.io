@@ -5,7 +5,7 @@
     {{- $photo := site.Params.photo }}
     {{- $remote := hasPrefix $photo "http" }}
     {{- if or $remote (and $photo (fileExists (printf "static/%s" $photo))) }}
-    <img src="{{ if $remote }}{{ $photo }}{{ else }}{{ $photo | relURL }}{{ end }}" alt="Portrait of {{ site.Params.shortName }}" width="416" height="416" onerror="this.remove()">
+    <img src="{{ if $remote }}{{ $photo }}{{ else }}{{ $photo | relURL }}{{ end }}" alt="{{ T "portrait" }} {{ site.Params.shortName }}" width="416" height="416" onerror="this.remove()">
     {{- end }}
   </div>
   <div>
@@ -13,19 +13,37 @@
     <p class="role">{{ site.Params.role }}<br><span>{{ site.Params.affiliationLong }}</span></p>
     <ul class="links">
       {{- range site.Params.links }}
-      <li><a href="{{ .url }}"{{ if not (hasPrefix .url "mailto:") }} rel="me noopener"{{ end }}>{{ partial "icon.html" .icon }}{{ .label }}</a></li>
+      <li><a href="{{ partial "f.html" (dict "e" . "k" "url") }}"{{ if not (hasPrefix .url "mailto:") }} rel="me noopener"{{ end }}>{{ partial "icon.html" .icon }}{{ .label }}</a></li>
       {{- end }}
     </ul>
   </div>
 </section>
 
+{{- $latest := hugo.Data.latest }}
+<div class="intro{{ if $latest }} has-latest{{ end }}">
 <section class="about">
-  <p class="label">About</p>
+  <p class="label">{{ T "about" }}</p>
   <div>
     <div class="prose">{{ .Content }}</div>
     <ul class="tags">{{ range site.Params.interests }}<li>{{ . }}</li>{{ end }}</ul>
   </div>
 </section>
+{{- with $latest }}
+<section class="latest" aria-labelledby="latest-title">
+  <h2 class="label" id="latest-title">{{ T "latest" }}</h2>
+  <ul>
+    {{- range first 3 . }}
+    <li>
+      <span class="latest-date">{{ partial "f.html" (dict "e" . "k" "date") }}</span>
+      {{- $text := partial "f.html" (dict "e" . "k" "text") | markdownify }}
+      <span class="latest-text">{{ with partial "f.html" (dict "e" . "k" "url") }}<a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ with site.GetPage . }}{{ .RelPermalink }}{{ else }}{{ . | relURL }}{{ end }}{{ end }}">{{ $text }}</a>{{ else }}{{ $text }}{{ end }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  <p class="latest-more"><a href="{{ (site.GetPage "/media").RelPermalink }}">{{ T "allMedia" }}</a></p>
+</section>
+{{- end }}
+</div>
 
 {{- with site.GetPage "/dissertation" }}{{ $d := .Params }}
 <section class="diss-band">
@@ -34,15 +52,15 @@
   <p class="diss-band-sub">{{ $d.subtitle }}</p>
   <p class="diss-band-teaser">{{ $d.teaser }}</p>
   <p class="diss-band-links">
-    <a href="{{ .RelPermalink }}">About the dissertation</a>
-    {{- if and $d.pdf (fileExists (printf "static/%s" $d.pdf)) }}<span aria-hidden="true">·</span><a href="{{ $d.pdf | relURL }}" download>Download PDF</a>{{ end }}
+    <a href="{{ .RelPermalink }}">{{ T "aboutDiss" }}</a>
+    {{- if and $d.pdf (fileExists (printf "static/%s" $d.pdf)) }}<span aria-hidden="true">·</span><a href="{{ $d.pdf | relURL }}" download>{{ T "downloadPdf" }}</a>{{ end }}
   </p>
 </section>
 {{- end }}
 
 <section class="cards">
   <div class="card">
-    <h2 class="label">Selected publications</h2>
+    <h2 class="label">{{ T "selectedPubs" }}</h2>
     <ul class="mini">
       {{- $all := slice }}
       {{- range hugo.Data.publications }}{{ $all = $all | append .items }}{{ end }}
@@ -53,25 +71,25 @@
       {{- $link := "" }}{{ with .doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
       {{- if and (not $link) .preprint }}{{ $link = .preprint }}{{ end }}
       <li>
-        <div class="t">{{ with $link }}<a href="{{ . }}" style="color:inherit;text-decoration:none">{{ end }}{{ .title }}{{ with $link }}</a>{{ end }}{{ if and .preprint (not .doi) }} <span class="chip" style="font-family:var(--sans);vertical-align:2px">Preprint</span>{{ end }}</div>
-        <div class="m">{{ .authors | markdownify }} ({{ .year }}) · {{ .outlet | markdownify }}</div>
+        <div class="t">{{ with $link }}<a href="{{ . }}" style="color:inherit;text-decoration:none">{{ end }}{{ partial "f.html" (dict "e" . "k" "title") }}{{ with $link }}</a>{{ end }}{{ if and .preprint (not .doi) }} <span class="chip" style="font-family:var(--sans);vertical-align:2px">Preprint</span>{{ end }}</div>
+        <div class="m">{{ .authors | markdownify }} ({{ .year }}) · {{ partial "f.html" (dict "e" . "k" "outlet") | markdownify }}</div>
       </li>
       {{- end }}
     </ul>
-    <a class="more" href="{{ (site.GetPage "/publications").RelPermalink }}">All publications</a>
+    <a class="more" href="{{ (site.GetPage "/publications").RelPermalink }}">{{ T "allPubs" }}</a>
   </div>
   <div class="card">
-    <h2 class="label">Teaching this term</h2>
+    <h2 class="label">{{ T "teachingNow" }}</h2>
     <ul class="mini">
-      {{- range hugo.Data.teaching.groups }}{{ $inst := .institution }}
+      {{- range hugo.Data.teaching.groups }}{{ $inst := partial "f.html" (dict "e" . "k" "institution") }}
       {{- range where .items "current" true }}
       <li>
-        <div class="t">{{ .title }}</div>
-        <div class="m">{{ .kind }} · {{ .term }} · {{ $inst }}</div>
+        <div class="t">{{ partial "f.html" (dict "e" . "k" "title") }}</div>
+        <div class="m">{{ partial "f.html" (dict "e" . "k" "kind") }} · {{ partial "f.html" (dict "e" . "k" "term") }} · {{ $inst }}</div>
       </li>
       {{- end }}{{ end }}
     </ul>
-    <a class="more" href="{{ (site.GetPage "/teaching").RelPermalink }}">All courses</a>
+    <a class="more" href="{{ (site.GetPage "/teaching").RelPermalink }}">{{ T "allCourses" }}</a>
   </div>
 </section>
 {{ end }}

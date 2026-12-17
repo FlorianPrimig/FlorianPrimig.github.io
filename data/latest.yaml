@@ -1,0 +1,19 @@
+# "Latest" on the start page, next to the About text.
+# Newest first. Only the first three entries are shown; older ones can stay here.
+# Fields: date, text (one short line, about 10 words), url (optional)
+#   url: "https://..." for other websites, "/media/" or "/presentations/" for your own pages
+# To hide the block completely, delete all entries.
+#   Deutsch: a line ending in _de (e.g. text_de:) holds the German text. Without it, the English text is shown.
+
+- date: "December 2026"
+  text: "On TV at *taff* (ProSieben): tips for a healthier relationship with the news"
+  text_de: "Im TV bei *taff* (ProSieben): Tipps für einen gesünderen Umgang mit Nachrichten"
+  url: "https://www.joyn.de/play/serien/taff/2026-234-xmas-knigge"
+- date: "October 2026"
+  text: "AoIR conference paper on how Querdenken channels on Telegram make money"
+  text_de: "AoIR-Konferenzbeitrag: Wie Querdenken-Kanäle auf Telegram Geld verdienen"
+  url: "/presentations/"
+- date: "September 2026"
+  text: "ECREA pre-conference talk on AI, ownership and epistemic authority"
+  text_de: "Vortrag bei einer ECREA-Vorkonferenz zu KI, Eigentum und epistemischer Autorität"
+  url: "/presentations/"

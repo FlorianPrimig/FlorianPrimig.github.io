@@ -1,0 +1,67 @@
+# Wiederkehrende Angaben, die auf der deutschen Seite automatisch übersetzt werden.
+# Links steht der englische Text aus den anderen Dateien, rechts der deutsche.
+# Datumsangaben ("June 8"), Semester ("Winter 2026/27") und "since" werden von selbst umgewandelt.
+
+exact:
+  # Publikationen
+  "Preprints": "Preprints"
+  "Journal Articles (peer-reviewed)": "Zeitschriftenartikel (peer-reviewed)"
+  "Book Chapters": "Buchbeiträge"
+  # Konferenzbeiträge
+  "Conference paper": "Vortrag"
+  "Presentation": "Vortrag"
+  "Conference paper / software presentation": "Vortrag / Softwarevorstellung"
+  "Keynote": "Keynote"
+  "Poster": "Poster"
+  "online": "online"
+  # Lehre
+  "Research project": "Forschungsprojekt"
+  "Research project (seminar + advanced seminar)": "Forschungsprojekt (Seminar + Hauptseminar)"
+  "Lecture": "Vorlesung"
+  "Seminar (also BA Media Informatics)": "Seminar (auch BA Medieninformatik)"
+  "LMU Munich": "LMU München"
+  "BA Communication Studies": "BA Kommunikationswissenschaft"
+  "BA Media and Communication Studies": "BA Publizistik- und Kommunikationswissenschaft"
+  "Award for Outstanding Teaching": "Preis für herausragende Lehrleistung"
+  # Medien
+  "Press coverage": "Pressebericht"
+  "Public talk": "Öffentlicher Vortrag"
+  "Broadcast": "Rundfunk"
+  "Expert comment": "Experteneinschätzung"
+  "Expert": "Experte"
+  "Video interview": "Videointerview"
+  # CV
+  "Academic Positions": "Akademische Positionen"
+  "Education": "Ausbildung"
+  "Awards": "Auszeichnungen"
+  "Research Visits and Affiliations": "Gastaufenthalte und Affiliationen"
+  "Academic Service": "Engagement und Selbstverwaltung"
+  "Event Organization": "Organisation von Veranstaltungen"
+  "Peer Review": "Gutachtertätigkeit"
+  "Skills": "Weitere Kenntnisse"
+  "Affiliations": "Affiliationen"
+  "Journals": "Fachzeitschriften"
+  "Conferences": "Tagungen"
+  "Methods": "Methoden"
+  "Languages": "Sprachen"
+  "Training": "Fortbildungen"
+
+# Städte und Länder bei Konferenzen (Teilwörter werden ersetzt)
+places:
+  ", Germany": ""
+  "Mexico City, Mexico": "Mexiko-Stadt, Mexiko"
+  "Cape Town": "Kapstadt"
+  "South Africa": "Südafrika"
+  "Czech Republic": "Tschechien"
+  "Slovenia": "Slowenien"
+  "Australia": "Australien"
+  "Canada": "Kanada"
+  "Denmark": "Dänemark"
+  "Austria": "Österreich"
+  "Switzerland": "Schweiz"
+  "Netherlands": "Niederlande"
+  "France": "Frankreich"
+  "Italy": "Italien"
+  "Spain": "Spanien"
+  "Poland": "Polen"
+  "virtual": "virtuell"

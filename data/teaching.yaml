@@ -1,8 +1,10 @@
 # Courses, grouped by university (newest first).
 # Fields: term, kind, code (optional), title, translation (optional), note (optional)
 #   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+#   Deutsch: a line ending in _de (e.g. title_de:) holds the German text. Without it, the English text is shown.
 
 supervision: "Supervision of BA and MA theses: 37 completed, 3 ongoing"
+supervision_de: "Betreuung von Bachelor- und Masterarbeiten: 37 abgeschlossen, 3 laufend"
 
 groups:
   - institution: "LMU Munich"

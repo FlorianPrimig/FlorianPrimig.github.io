@@ -1,22 +1,22 @@
 {{ define "main" }}
 {{- $n := 0 }}{{ range hugo.Data.presentations }}{{ $n = add $n (len .items) }}{{ end }}
-{{ partial "pagehead.html" (dict "page" . "aside" (printf `<span class="count">%d conference contributions</span>` $n | safeHTML)) }}
+{{ partial "pagehead.html" (dict "page" . "aside" (printf `<span class="count">%d %s</span>` $n (T "countTalks") | safeHTML)) }}
 {{- range hugo.Data.presentations }}
 <section class="section">
   <h2 class="label" style="font-size:1rem;letter-spacing:.04em">{{ .year }}</h2>
   <ol class="pubs talks">
     {{- range .items }}
     <li class="pub">
-      <div class="year">{{ replaceRE `^(\w{3})\w*` "$1" .date }}</div>
+      <div class="year">{{ if eq site.Language.Lang "de" }}{{ replaceRE `(Jan|Feb|Sept|Okt|Nov|Dez)(uar|ruar|ember|ober)` "$1." (partial "t.html" .date) }}{{ else }}{{ replaceRE `^(\w{3})\w*` "$1" .date }}{{ end }}</div>
       <div>
-        <p class="ptitle">{{ .title }}</p>
+        <p class="ptitle">{{ partial "f.html" (dict "e" . "k" "title") }}</p>
         <div class="authors">{{ .authors | markdownify }}</div>
-        <div class="outlet">{{ .event }} · {{ .place }}</div>
+        <div class="outlet">{{ partial "f.html" (dict "e" . "k" "event") }} · {{ partial "place.html" .place }}</div>
         <div class="meta">
-          <span class="chip">{{ .type }}</span>
+          <span class="chip">{{ partial "f.html" (dict "e" . "k" "type") }}</span>
           {{- with .preprint }}<a class="chip" href="{{ . }}">Preprint ↗</a>{{ end }}
           {{- with .pdf }}<a class="chip pdf" href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}">PDF ↓</a>{{ end }}
-          {{- with .award }}<span class="chip award">★ {{ . }}</span>{{ end }}
+          {{- with partial "f.html" (dict "e" . "k" "award") }}<span class="chip award">★ {{ . }}</span>{{ end }}
         </div>
       </div>
     </li>
@@ -25,12 +25,12 @@
 </section>
 {{- end }}
 <section class="section">
-  <h2 class="label">Invited workshops &amp; roundtables</h2>
+  <h2 class="label">{{ T "invited" }}</h2>
   <ul class="entries">
     {{- range hugo.Data.invited }}
     <li class="entry">
       <div class="date">{{ .date }}</div>
-      <div><div class="title">{{ .title }}</div><div class="detail">{{ .detail }}</div></div>
+      <div><div class="title">{{ partial "f.html" (dict "e" . "k" "title") }}</div><div class="detail">{{ partial "f.html" (dict "e" . "k" "detail") }}</div></div>
     </li>
     {{- end }}
   </ul>

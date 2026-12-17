@@ -1,0 +1,3 @@
+{{- $v := . }}
+{{- if eq site.Language.Lang "de" }}{{ range $en, $de := hugo.Data.glossary.places }}{{ $v = replace $v $en $de }}{{ end }}{{ end }}
+{{- return $v -}}

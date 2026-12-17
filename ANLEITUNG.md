@@ -41,6 +41,33 @@ Jede Datei kannst du direkt auf github.com bearbeiten: Datei anklicken, auf den 
 
 **CV als PDF:** Lade die Datei als `static/files/CV_Florian_Primig.pdf` hoch. Auf der CV-Seite erscheint dann automatisch ein Download-Button.
 
+## Deutsch und Englisch
+
+Englisch liegt unter `florian-primig.de/`, Deutsch unter `florian-primig.de/de/`. Der Umschalter EN / DE oben führt immer zur selben Seite in der anderen Sprache.
+
+| Was | Englisch | Deutsch |
+|---|---|---|
+| Seitentexte (About, Kontakt, Impressum, Dissertation) | `content/_index.md` usw. | `content/_index.de.md` usw. |
+| Position, Forschungsthemen, Beschreibung | `hugo.toml`, `[params]` | `hugo.toml`, `[languages.de.params]` |
+| Publikationen, Vorträge, Lehre, Medien, CV, Aktuelles | `data/…yaml` | dieselbe Datei, Zeile mit `_de` |
+| Knöpfe und Überschriften | `i18n/en.yaml` | `i18n/de.yaml` |
+
+**Neuer Eintrag:** Du trägst ihn wie bisher einmal ein. Die deutsche Fassung kommt als Zeile darunter, zum Beispiel:
+
+```yaml
+- date: "12/2026"
+  outlet: "taff (ProSieben)"
+  kind: "TV"
+  topic: "News avoidance: tips for a healthier relationship with the news"
+  topic_de: "Nachrichtenvermeidung: Tipps für einen gesünderen Umgang mit Nachrichten"
+```
+
+Fehlt die Zeile mit `_de`, steht auf der deutschen Seite der englische Text. Es geht also nichts kaputt. Datumsangaben, Semester („Winter 2026/27“ → „WiSe 2026/27“) und häufige Angaben wie „Conference paper“ werden von selbst übersetzt. Die Wortliste dafür steht in `data/glossary.yaml`.
+
+**Aktuelles auf der Startseite:** `data/latest.yaml`, neueste Einträge oben, angezeigt werden die ersten drei.
+
+**CV als PDF auf Deutsch:** als `static/files/Lebenslauf_Florian_Primig.pdf` hochladen, dann erscheint der Knopf auf der deutschen CV-Seite.
+
 ## Eigene Domain (optional)
 
 Eine Domain wie `florianprimig.de` bekommst du für ca. 10–15 € im Jahr bei einem Anbieter wie INWX, IONOS oder Strato. Trag sie unter „Settings → Pages → Custom domain“ ein und richte beim Domain-Anbieter die DNS-Einträge ein, die GitHub dort anzeigt.

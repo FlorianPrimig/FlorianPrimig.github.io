@@ -1,0 +1,8 @@
+{{- /* Field of an entry in the current language: on the German site "title_de" is used if it exists,
+       otherwise the normal field. Usage: partial "f.html" (dict "e" . "k" "title") */ -}}
+{{- $v := index .e .k | default "" }}
+{{- if eq site.Language.Lang "de" }}
+{{- $de := index .e (printf "%s_de" .k) }}
+{{- if $de }}{{ $v = $de }}{{ else }}{{ $v = partial "t.html" $v }}{{ end }}
+{{- end }}
+{{- return $v -}}

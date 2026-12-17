@@ -341,3 +341,43 @@ a:hover { color: var(--accent); }
   .site-header, .site-footer, .btn { display: none; }
   body { background: #fff; }
 }
+
+
+/* ---------- Latest (start page, right of About, aligned with the portrait) ---------- */
+.intro.has-latest { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 3rem; align-items: start; }
+.latest ul { list-style: none; margin: .9rem 0 0; padding: 0; }
+.latest li { padding: .8rem 0; border-top: 1px solid var(--rule); }
+.latest li:first-child { border-top: 0; padding-top: .3rem; }
+.latest-date { display: block; font-size: .82rem; line-height: 1.4; color: var(--muted); margin-bottom: .2rem; }
+.latest-text { display: block; font: 400 1.05rem/1.4 var(--serif); }
+.latest-text a { text-decoration-color: transparent; }
+.latest-text a:hover, .latest-text a:focus-visible { text-decoration-color: var(--accent); }
+.latest-more { margin: .5rem 0 0; font-size: .88rem; font-weight: 500; }
+@media (max-width: 760px) {
+  .intro.has-latest { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .intro.has-latest .about { padding-bottom: 2.5rem; }
+  .latest .label { border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+  .latest li:first-child { padding-top: 0; }
+}
+
+
+/* ---------- Language switch (EN / DE) ---------- */
+.site-header .brand { margin-right: auto; }
+.lang { display: flex; align-items: center; gap: .35rem; margin-left: 1.6rem; padding-left: 1.6rem; border-left: 1px solid var(--rule);
+  font-size: .88rem; font-weight: 500; line-height: 1.2; }
+.lang a { color: var(--muted); text-decoration: none; padding: .6rem .15rem; }
+.lang a:hover, .lang a:focus-visible { color: var(--accent); }
+.lang-now { color: var(--ink); font-weight: 600; padding: .6rem .15rem; }
+.lang-sep { color: var(--muted); }
+@media (max-width: 900px) and (min-width: 761px) {
+  .nav { gap: 1.15rem; }
+  .lang { margin-left: 1.1rem; padding-left: 1.1rem; }
+}
+@media (max-width: 760px) {
+  .lang { order: 1; margin: 0 .5rem 0 0; padding: 0; border: 0; font-size: .95rem; }
+  .nav-btn { order: 2; }
+}
+
+/* ---------- Subheadings on text pages (legal notice) ---------- */
+.md h2:not(:first-child) { margin-top: 3rem; }
+.md h3 { font: 600 1.1rem/1.35 var(--serif); margin: 1.6rem 0 .4rem; }

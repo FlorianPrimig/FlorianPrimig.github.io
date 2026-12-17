@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{{ T "skip" }}</a>
   {{ partial "header.html" . }}
   <main id="main" class="wrap">
     {{ block "main" . }}{{ end }}

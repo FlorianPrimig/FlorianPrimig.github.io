@@ -7,6 +7,7 @@
 #   url, note
 #   featured: true                   -> shown under "Selected publications" on the start page (up to 3)
 #   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+#   Deutsch: a line ending in _de (e.g. outlet_de:) holds the German text. Without it, the English text is shown.
 
 - group: Preprints
   items:
@@ -76,12 +77,15 @@
     - authors: "Neuberger, C., & **Primig, F.**"
       year: 2026
       title: "Die Corona-Pandemie als Krise in der digitalen Öffentlichkeit [The COVID-19 pandemic as a crisis in the digital public sphere]"
+      title_de: "Die Corona-Pandemie als Krise in der digitalen Öffentlichkeit"
       outlet: "In F. Brand, H.-J. Bucher, & A. Schulze (Eds.), *Handbuch Krisenkommunikation in der Pandemie*. Springer VS"
+      outlet_de: "In F. Brand, H.-J. Bucher & A. Schulze (Hrsg.), *Handbuch Krisenkommunikation in der Pandemie*. Springer VS"
       doi: "10.1007/978-3-658-47239-9_21-1"
     - authors: "**Primig, F.**, & Litvinenko, A."
       year: 2026
       title: "Between witness and combatant: The role of citizens in reporting platformed war"
       outlet: "In S. Allan & E. Thorson (Eds.), *Citizen journalism: Global perspectives* (Vol. 3, pp. 149–162). Peter Lang"
+      outlet_de: "In S. Allan & E. Thorson (Hrsg.), *Citizen journalism: Global perspectives* (Bd. 3, S. 149–162). Peter Lang"
 
 - group: Dissertation
   items:
@@ -89,6 +93,7 @@
       year: 2026
       title: "Contested knowledge: The rise of counter-knowledge orders in the digital knowledge society. Toward a critical understanding of counter-knowledge in times of epistemic instability"
       outlet: "Doctoral dissertation, Freie Universität Berlin"
+      outlet_de: "Dissertation, Freie Universität Berlin"
       doi: "10.17169/refubium-50745"
       oa: true
       pdf: "files/Primig_2026_Contested-Knowledge.pdf"

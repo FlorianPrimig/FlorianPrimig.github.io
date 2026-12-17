@@ -5,8 +5,9 @@
 
 # Your final address (the build on GitHub sets it automatically as well).
 baseURL = "https://www.florian-primig.de/"
-locale = "en"
 title = "Dr. Florian Primig"
+# English stays at florian-primig.de/, German is at florian-primig.de/de/
+defaultContentLanguage = "en"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term", "section", "rss"]
 
@@ -16,12 +17,12 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
   baseName = "llms"
   isPlainText = true
   notAlternative = true
-[outputs]
-  home = ["html", "llms"]
 
 [markup.goldmark.renderer]
   unsafe = true
 
+# Settings that apply to both languages. German texts follow further down
+# under [languages.de.params]; anything not listed there is used in both.
 [params]
   name = "Dr. Florian Primig"
   shortName = "Florian Primig"
@@ -60,6 +61,7 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
   ]
 
   # Profile links shown under your name. Delete or add lines as you like.
+  # url_de (optional): different address for the German version
   # icon: one of mail, uni, orcid, linkedin, researchgate, scholar, bluesky, weizenbaum, github
   [[params.links]]
     label = "E-Mail"
@@ -69,6 +71,7 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
     label = "LMU"
     icon = "uni"
     url = "https://www.sw.lmu.de/ifkw/en/department/people-contacts-and-organization/people-at-the-ifkw/contact-page/florian-primig-38b3cb0a.html"
+    url_de = "https://www.sw.lmu.de/ifkw/de/das-institut/organisation-und-ansprechpartner/menschen-am-ifkw/kontaktseite/florian-primig-38b3cb0a.html"
   [[params.links]]
     label = "ORCID"
     icon = "orcid"
@@ -85,33 +88,70 @@ disableKinds = ["taxonomy", "term", "section", "rss"]
     label = "Weizenbaum"
     icon = "weizenbaum"
     url = "https://www.weizenbaum-institut.de/en/portrait/p/florian-primig/"
+    url_de = "https://www.weizenbaum-institut.de/portrait/p/florian-primig/"
   [[params.links]]
     label = "Google Scholar"
     icon = "scholar"
     url = "https://scholar.google.com/citations?user=Sw1x9YQAAAAJ"
 
+# Menu for both languages. The names come from "title" in the content files
+# (content/cv.md for English, content/cv.de.md for German).
 [menus]
   [[menus.main]]
-    name = "CV"
     pageRef = "/cv"
     weight = 10
   [[menus.main]]
-    name = "Publications"
     pageRef = "/publications"
     weight = 20
   [[menus.main]]
-    name = "Presentations"
     pageRef = "/presentations"
     weight = 30
   [[menus.main]]
-    name = "Teaching"
     pageRef = "/teaching"
     weight = 40
   [[menus.main]]
-    name = "Media"
     pageRef = "/media"
     weight = 50
   [[menus.main]]
-    name = "Contact"
     pageRef = "/contact"
     weight = 60
+
+# ------------------------------------------------------------------
+#  Languages
+# ------------------------------------------------------------------
+[languages.en]
+  locale = "en"
+  label = "English"
+  weight = 1
+  [languages.en.outputs]
+    home = ["html", "llms"]
+
+[languages.de]
+  locale = "de"
+  label = "Deutsch"
+  weight = 2
+  [languages.de.outputs]
+    home = ["html"]
+  [languages.de.params]
+    role = "Wissenschaftlicher Mitarbeiter"
+    affiliation = "LMU München"
+    affiliationLong = "Institut für Kommunikationswissenschaft und Medienforschung, LMU München"
+    description = "Dr. Florian Primig ist Kommunikationswissenschaftler an der LMU München. Er forscht zu Plattformen, Falschinformation, Gegenwissen, der extremen Rechten und digitalem Aktivismus."
+    mediaPhotoCaption = "Vortrag beim Zukunftsforum Perspektivwechsel, Altötting, Februar 2026. Foto: Tom Bauer / Stadt Altötting"
+    # German CV as PDF: upload it as static/files/Lebenslauf_Florian_Primig.pdf to enable the button
+    cvPdf = "files/Lebenslauf_Florian_Primig.pdf"
+    interests = [
+      "Wissen in Zeiten von KI",
+      "Digitale Öffentlichkeiten & Demokratie",
+      "Plattformen & Algorithmen",
+      "Gegenwissen",
+      "Falsch- & Desinformation",
+      "Kommunikation der extremen Rechten",
+      "Digitaler Aktivismus",
+      "Medienvertrauen",
+      "TikTok & Plattformkulturen",
+    ]
+    keywords = [
+      "Kommunikationswissenschaft", "Politische Kommunikation", "Epistemische Autorität",
+      "Künstliche Intelligenz", "Wissensordnungen", "Gegenwissensordnungen", "Extreme Rechte", "Verschwörungstheorien",
+    ]

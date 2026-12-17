@@ -1,6 +1,7 @@
 # Conference presentations, grouped by year (newest first).
 # Fields: authors, date, title, type, event, place, and optionally award, preprint, pdf
 #   topics: ["topic one", "topic two"]  -> optional: search terms for Google and AI tools (not shown on the page)
+#   Deutsch: a line ending in _de (e.g. event_de:) holds the German text. Without it, the English text is shown.
 
 - year: "2026"
   items:
@@ -50,6 +51,7 @@
       title: "Technogarchy: Towards a critical theory of AI, ideology, and the knowledge order"
       type: "Conference paper"
       event: "71st Annual Conference of the German Communication Association (DGPuK)"
+      event_de: "71. Jahrestagung der Deutschen Gesellschaft für Publizistik- und Kommunikationswissenschaft (DGPuK)"
       place: "Dortmund, Germany"
       preprint: "https://doi.org/10.31235/osf.io/mcez6_v1"
       topics: ["technogarchy", "AI and ideology", "epistemic authority"]
@@ -60,6 +62,7 @@
       date: "June 16"
       title: "The epistemic crisis and the rise of the far right: Toward a conceptualization of counter-knowledge orders in digital knowledge society"
       type: "Conference paper; also session chair, “Activism, Politics and Social Media”"
+      type_de: "Vortrag; außerdem Panelleitung „Activism, Politics and Social Media“"
       event: "75th Annual ICA Conference"
       place: "Denver, USA"
     - authors: "Farag, T., **Primig, F.**, & Badr, H."
@@ -119,6 +122,7 @@
       title: "Introducing the FROG tool for gathering Telegram data"
       type: "Conference paper / software presentation"
       event: "69th Annual Conference of the German Communication Association (DGPuK)"
+      event_de: "69. Jahrestagung der Deutschen Gesellschaft für Publizistik- und Kommunikationswissenschaft (DGPuK)"
       place: "Erfurt, Germany"
     - authors: "**Primig, F.**, & Lück-Benz, J."
       date: "January 19"
@@ -165,6 +169,7 @@
     - authors: "**Primig, F.**"
       date: "September 1–2"
       title: "Reibungslose Bewegung? Die Rationalität der Corona-Protestbewegung in Deutschland [Frictionless movement? The rationality of the Corona protest movement in Germany]"
+      title_de: "Reibungslose Bewegung? Die Rationalität der Corona-Protestbewegung in Deutschland"
       type: "Presentation"
       event: "MOTRA-K 2022"
       place: "Wiesbaden, Germany"

@@ -1,4 +1,4 @@
-{{- $title := cond .IsHome (printf "%s – %s, %s" site.Params.name "Communication Researcher" site.Params.affiliation) (printf "%s · %s" .Title site.Params.name) }}
+{{- $title := cond .IsHome (printf "%s – %s, %s" site.Params.name (T "seoRole") site.Params.affiliation) (printf "%s · %s" .Title site.Params.name) }}
 {{- $desc := .Description | default site.Params.description }}
 {{- $img := "" }}{{ with site.Params.photo }}{{ if not (hasPrefix . "http") }}{{ $img = . | absURL }}{{ else }}{{ $img = . }}{{ end }}{{ end }}
   <title>{{ $title }}</title>
@@ -6,15 +6,21 @@
   <meta name="author" content="{{ site.Params.shortName }}">
   <meta name="keywords" content="{{ delimit (partial "topics.html" .) ", " }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{- if eq .Language.Lang "en" }}
+  <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{- end }}{{ end }}
   <meta property="og:site_name" content="{{ site.Params.name }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:type" content="{{ cond .IsHome "profile" "website" }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="{{ cond (eq site.Language.Lang "de") "de_DE" "en_US" }}">
+  <meta property="og:locale:alternate" content="{{ cond (eq site.Language.Lang "de") "en_US" "de_DE" }}">
   {{- with $img }}
   <meta property="og:image" content="{{ . }}">
-  <meta property="og:image:alt" content="Portrait of {{ site.Params.shortName }}">
+  <meta property="og:image:alt" content="{{ T "portrait" }} {{ site.Params.shortName }}">
   {{- end }}
   {{- if .IsHome }}
   <meta property="profile:first_name" content="Florian">
@@ -35,14 +41,14 @@
   "email" (printf "mailto:%s" site.Params.email)
   "jobTitle" site.Params.role
   "description" site.Params.description
-  "worksFor" (dict "@type" "CollegeOrUniversity" "name" "Ludwig-Maximilians-Universität München (LMU Munich)" "department" (dict "@type" "Organization" "name" "Department of Media and Communication") "url" "https://www.lmu.de/en/")
+  "worksFor" (dict "@type" "CollegeOrUniversity" "name" "Ludwig-Maximilians-Universität München (LMU Munich)" "department" (dict "@type" "Organization" "name" (T "department")) "url" "https://www.lmu.de/en/")
   "affiliation" (slice (dict "@type" "ResearchOrganization" "name" "Weizenbaum Institute for the Networked Society" "url" "https://www.weizenbaum-institut.de/en/"))
   "alumniOf" (slice (dict "@type" "CollegeOrUniversity" "name" "Freie Universität Berlin") (dict "@type" "CollegeOrUniversity" "name" "University of Copenhagen") (dict "@type" "CollegeOrUniversity" "name" "LMU Munich"))
   "knowsAbout" (partial "topics.html" .)
   "sameAs" $sameAs
 }}
 {{- with $img }}{{ $person = merge $person (dict "image" .) }}{{ end }}
-{{- $graph := slice $person (dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Params.name "inLanguage" "en" "about" (dict "@id" (printf "%s#person" site.BaseURL))) }}
+{{- $graph := slice $person (dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Params.name "inLanguage" (slice "en" "de") "about" (dict "@id" (printf "%s#person" site.BaseURL))) }}
 {{- if .IsHome }}
 {{- $graph = $graph | append (dict "@type" "ProfilePage" "url" .Permalink "name" $title "mainEntity" (dict "@id" (printf "%s#person" site.BaseURL))) }}
 {{- end }}

@@ -2,7 +2,7 @@
   <div class="wrap">
     <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.shortName }}</a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
-    <label for="nav-toggle" class="nav-btn" aria-label="Menu">
+    <label for="nav-toggle" class="nav-btn" aria-label="{{ T "menu" }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </label>
     <ul class="nav">
@@ -11,5 +11,6 @@
       <li><a href="{{ .URL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
       {{- end }}
     </ul>
+    {{ partial "lang.html" . }}
   </div>
 </header>
