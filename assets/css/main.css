@@ -381,3 +381,13 @@ a:hover { color: var(--accent); }
 /* ---------- Subheadings on text pages (legal notice) ---------- */
 .md h2:not(:first-child) { margin-top: 3rem; }
 .md h3 { font: 600 1.1rem/1.35 var(--serif); margin: 1.6rem 0 .4rem; }
+
+/* ---------- Cover of the dissertation (start page, links to the PDF) ---------- */
+.diss-band.has-cover { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 3rem; align-items: start; }
+.diss-cover { display: block; border: 1px solid var(--rule); background: #fff; transition: border-color .15s; }
+.diss-cover:hover, .diss-cover:focus-visible { border-color: var(--accent); }
+.diss-cover img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .diss-band.has-cover { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .diss-cover { width: 10rem; }
+}

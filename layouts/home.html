@@ -46,15 +46,23 @@
 </div>
 
 {{- with site.GetPage "/dissertation" }}{{ $d := .Params }}
-<section class="diss-band">
+{{- $hasPdf := and $d.pdf (fileExists (printf "static/%s" $d.pdf)) }}
+{{- $cover := "images/dissertation-cover.jpg" }}
+{{- $hasCover := and $hasPdf (fileExists (printf "static/%s" $cover)) }}
+<section class="diss-band{{ if $hasCover }} has-cover{{ end }}">
+  <div class="diss-band-text">
   <p class="label">Dissertation · {{ $d.year }}</p>
   <h2 class="diss-band-title"><a href="{{ .RelPermalink }}">{{ $d.heading }}</a></h2>
   <p class="diss-band-sub">{{ $d.subtitle }}</p>
   <p class="diss-band-teaser">{{ $d.teaser }}</p>
   <p class="diss-band-links">
     <a href="{{ .RelPermalink }}">{{ T "aboutDiss" }}</a>
-    {{- if and $d.pdf (fileExists (printf "static/%s" $d.pdf)) }}<span aria-hidden="true">·</span><a href="{{ $d.pdf | relURL }}" download>{{ T "downloadPdf" }}</a>{{ end }}
+    {{- if $hasPdf }}<span aria-hidden="true">·</span><a href="{{ $d.pdf | relURL }}" download>{{ T "downloadPdf" }}</a>{{ end }}
   </p>
+  </div>
+  {{- if $hasCover }}
+  <a class="diss-cover" href="{{ $d.pdf | relURL }}" title="{{ T "openPdf" }}"><img src="{{ $cover | relURL }}" alt="{{ T "openPdf" }}: {{ $d.heading }}" width="624" height="886" loading="lazy"></a>
+  {{- end }}
 </section>
 {{- end }}
 
