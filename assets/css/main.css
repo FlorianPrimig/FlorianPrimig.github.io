@@ -394,7 +394,14 @@ a:hover { color: var(--accent); }
 
 /* ---------- Research software (start page, below Teaching): the F-R-O-G frog ---------- */
 .software { margin-top: 2.6rem; }
-.frog-link { display: block; margin: 1.1rem 0 .7rem; }
+.frog-stage { position: relative; max-width: 23rem; margin: 1.1rem 0 .7rem; }
+.frog-link { display: block; }
+.frog.is-paused * { animation-play-state: paused !important; }
+.frog-pause { position: absolute; right: 0; bottom: 0; width: 2rem; height: 2rem; padding: .6rem; border: 0; background: none; color: var(--muted); opacity: .55; cursor: pointer; }
+.frog-pause:hover, .frog-pause:focus-visible { opacity: 1; color: var(--accent); }
+.frog-pause svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.frog-pause .i-play, .frog-pause.is-off .i-pause { display: none; }
+.frog-pause.is-off .i-play { display: inline; }
 .frog { display: block; width: 100%; max-width: 23rem; height: auto; overflow: hidden; }
 .software .t { font: 400 1.15rem/1.35 var(--serif); }
 .software-text { margin: .35rem 0 .7rem; font-size: .92rem; line-height: 1.55; color: var(--ink-2); }
@@ -405,12 +412,12 @@ a:hover { color: var(--accent); }
 .frog .fly-wings, .frog .frog-belly, .frog .frog-pupils { transform-box: fill-box; transform-origin: 50% 50%; }
 .frog .fly-wings { transform-origin: 50% 100%; }
 @media (prefers-reduced-motion: no-preference) {
-  .frog.is-playing .tongue-body { animation: frog-tongue 4.2s both; }
-  .frog.is-playing .tongue-tip { animation: frog-tip 4.2s both; }
-  .frog.is-playing .fly-caught { animation: frog-plane 4.2s both; }
+  .frog.is-playing .tongue-body { animation: frog-tongue 4.2s infinite; }
+  .frog.is-playing .tongue-tip { animation: frog-tip 4.2s infinite; }
+  .frog.is-playing .fly-caught { animation: frog-plane 4.2s infinite; }
   .frog.is-playing .fly-wings { animation: frog-flap .16s ease-in-out infinite alternate; }
-  .frog.is-playing .frog-belly { animation: frog-gulp 4.2s; }
-  .frog.is-playing .frog-pupils { animation: frog-watch 4.2s; }
+  .frog.is-playing .frog-belly { animation: frog-gulp 4.2s infinite; }
+  .frog.is-playing .frog-pupils { animation: frog-watch 4.2s infinite; }
 }
 @keyframes frog-tongue {
   0%, 36% { transform: scaleX(0); animation-timing-function: ease-out; }

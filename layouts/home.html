@@ -101,21 +101,28 @@
     {{- range first 1 (hugo.Data.software | default slice) }}
     <div class="software">
       <h2 class="label">{{ T "software" }}</h2>
-      <a class="frog-link" href="{{ .url }}" tabindex="-1" aria-hidden="true">{{ partial "frog.html" . }}</a>
+      <div class="frog-stage">
+        <a class="frog-link" href="{{ .url }}" tabindex="-1" aria-hidden="true">{{ partial "frog.html" . }}</a>
+        <button class="frog-pause" type="button" hidden aria-label="{{ T "pauseFrog" }}" title="{{ T "pauseFrog" }}" data-pause="{{ T "pauseFrog" }}" data-play="{{ T "playFrog" }}"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i-pause" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="i-play" d="M3 1.5 10 6 3 10.5z"/></svg></button>
+      </div>
       <div class="t">{{ partial "f.html" (dict "e" . "k" "title") }}</div>
       <p class="software-text">{{ partial "f.html" (dict "e" . "k" "text") }}</p>
       <p class="diss-band-links"><a href="{{ .url }}">{{ T "getTool" }}</a>{{ with .paper }}<span aria-hidden="true">·</span><a href="{{ . }}">{{ T "readPaper" }}</a>{{ end }}</p>
     </div>
     <script>
-    // The frog catches one plane when it comes into view, and again on hover.
+    // The frog keeps catching planes while it is in view; the button pauses it.
     (function () {
-      var f = document.querySelector('.frog'), box = f && f.closest('.software');
-      if (!f || !('IntersectionObserver' in window)) return;
-      function play() { f.classList.add('is-playing'); }
-      f.addEventListener('animationend', function (e) { if (e.animationName === 'frog-plane') f.classList.remove('is-playing'); });
-      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.9 });
-      io.observe(f);
-      box.addEventListener('mouseenter', play);
+      var f = document.querySelector('.frog'), b = document.querySelector('.frog-pause');
+      if (!f || !b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var seen = !('IntersectionObserver' in window), paused = false;
+      function update() { f.classList.add('is-playing'); f.classList.toggle('is-paused', paused || !seen); }
+      if (!seen) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; update(); }, { threshold: 0.2 }).observe(f);
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        paused = !paused; b.classList.toggle('is-off', paused);
+        b.setAttribute('aria-label', paused ? b.dataset.play : b.dataset.pause); b.title = b.getAttribute('aria-label'); update();
+      });
+      update();
     })();
     </script>
     {{- end }}
