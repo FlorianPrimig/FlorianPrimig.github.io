@@ -97,3 +97,11 @@
       doi: "10.17169/refubium-50745"
       oa: true
       pdf: "files/Primig_2026_Contested-Knowledge.pdf"
+
+- group: Software
+  items:
+    - authors: "Fröschl, F., & **Primig, F.**"
+      year: 2023
+      title: "F-R-O-G Telegram scraping tool (Version 1.0.0) [Computer software]"
+      outlet: "GitHub"
+      url: "https://github.com/Froschi1860/F-R-O-G-Telegram-scraping-tool"

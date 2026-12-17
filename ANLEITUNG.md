@@ -66,6 +66,8 @@ Fehlt die Zeile mit `_de`, steht auf der deutschen Seite der englische Text. Es 
 
 **Aktuelles auf der Startseite:** `data/latest.yaml`, neueste Einträge oben, angezeigt werden die ersten drei.
 
+**FROG auf der Startseite:** Text und Links stehen in `data/software.yaml`. Löschst du den Eintrag, verschwindet der Block.
+
 **CV als PDF auf Deutsch:** als `static/files/Lebenslauf_Florian_Primig.pdf` hochladen, dann erscheint der Knopf auf der deutschen CV-Seite.
 
 ## Eigene Domain (optional)

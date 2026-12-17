@@ -1,0 +1,9 @@
+# Research software on the start page (below "Teaching this term").
+#   Deutsch: a line ending in _de holds the German text. Without it, the English text is shown.
+# To hide the block, delete all entries.
+
+- title: "FROG: Flexible Research-Oriented Gatherer"
+  text: "Free open-source tool for collecting data from public Telegram channels and groups, no coding required. Developed with Fabian Fröschl."
+  text_de: "Kostenloses Open-Source-Tool, um Daten aus öffentlichen Telegram-Kanälen und -Gruppen zu erheben, ganz ohne Programmieren. Entwickelt mit Fabian Fröschl."
+  url: "https://github.com/Froschi1860/F-R-O-G-Telegram-scraping-tool"
+  paper: "https://doi.org/10.1177/20501579241244973"

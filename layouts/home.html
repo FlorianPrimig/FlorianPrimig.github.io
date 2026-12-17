@@ -98,6 +98,27 @@
       {{- end }}{{ end }}
     </ul>
     <a class="more" href="{{ (site.GetPage "/teaching").RelPermalink }}">{{ T "allCourses" }}</a>
+    {{- range first 1 (hugo.Data.software | default slice) }}
+    <div class="software">
+      <h2 class="label">{{ T "software" }}</h2>
+      <a class="frog-link" href="{{ .url }}" tabindex="-1" aria-hidden="true">{{ partial "frog.html" . }}</a>
+      <div class="t">{{ partial "f.html" (dict "e" . "k" "title") }}</div>
+      <p class="software-text">{{ partial "f.html" (dict "e" . "k" "text") }}</p>
+      <p class="diss-band-links"><a href="{{ .url }}">{{ T "getTool" }}</a>{{ with .paper }}<span aria-hidden="true">·</span><a href="{{ . }}">{{ T "readPaper" }}</a>{{ end }}</p>
+    </div>
+    <script>
+    // The frog catches one plane when it comes into view, and again on hover.
+    (function () {
+      var f = document.querySelector('.frog'), box = f && f.closest('.software');
+      if (!f || !('IntersectionObserver' in window)) return;
+      function play() { f.classList.add('is-playing'); }
+      f.addEventListener('animationend', function (e) { if (e.animationName === 'frog-plane') f.classList.remove('is-playing'); });
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: 0.9 });
+      io.observe(f);
+      box.addEventListener('mouseenter', play);
+    })();
+    </script>
+    {{- end }}
   </div>
 </section>
 {{ end }}

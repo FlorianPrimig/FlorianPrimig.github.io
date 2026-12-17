@@ -57,7 +57,7 @@
 {{- range hugo.Data.publications }}{{ $group := .group }}{{ range .items }}
 {{- $pos = add $pos 1 }}
 {{- $authors := slice }}{{ range split (replace (replace .authors "**" "") ", & " ", ") "., " }}{{ $a := strings.TrimSuffix "." (trim . " ") }}{{ if $a }}{{ $authors = $authors | append (dict "@type" "Person" "name" (printf "%s." $a)) }}{{ end }}{{ end }}
-{{- $art := dict "@type" (cond (eq $group "Dissertation") "Thesis" "ScholarlyArticle") "name" .title "headline" .title "datePublished" (string .year) "author" $authors "isPartOf" (replace (replace .outlet "*" "") "_" "") }}
+{{- $art := dict "@type" (cond (eq $group "Dissertation") "Thesis" (cond (eq $group "Software") "SoftwareSourceCode" "ScholarlyArticle")) "name" .title "headline" .title "datePublished" (string .year) "author" $authors "isPartOf" (replace (replace .outlet "*" "") "_" "") }}
 {{- with .doi }}{{ $art = merge $art (dict "url" (printf "https://doi.org/%s" .) "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) }}{{ else }}{{ with .preprint }}{{ $art = merge $art (dict "url" .) }}{{ else }}{{ with .url }}{{ $art = merge $art (dict "url" .) }}{{ end }}{{ end }}{{ end }}
 {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "item" $art) }}
 {{- end }}{{ end }}

@@ -391,3 +391,51 @@ a:hover { color: var(--accent); }
   .diss-band.has-cover { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .diss-cover { width: 10rem; }
 }
+
+/* ---------- Research software (start page, below Teaching): the F-R-O-G frog ---------- */
+.software { margin-top: 2.6rem; }
+.frog-link { display: block; margin: 1.1rem 0 .7rem; }
+.frog { display: block; width: 100%; max-width: 23rem; height: auto; overflow: hidden; }
+.software .t { font: 400 1.15rem/1.35 var(--serif); }
+.software-text { margin: .35rem 0 .7rem; font-size: .92rem; line-height: 1.55; color: var(--ink-2); }
+/* At rest: no tongue, the plane hovers in front of the frog */
+.frog .tongue-body { transform-origin: 0 0; transform: scaleX(0); }
+.frog .tongue-tip { transform: translateX(-278px); opacity: 0; }
+.frog .fly-caught { transform: translate(455px, 50px); }
+.frog .fly-wings, .frog .frog-belly, .frog .frog-pupils { transform-box: fill-box; transform-origin: 50% 50%; }
+.frog .fly-wings { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .frog.is-playing .tongue-body { animation: frog-tongue 4.2s both; }
+  .frog.is-playing .tongue-tip { animation: frog-tip 4.2s both; }
+  .frog.is-playing .fly-caught { animation: frog-plane 4.2s both; }
+  .frog.is-playing .fly-wings { animation: frog-flap .16s ease-in-out infinite alternate; }
+  .frog.is-playing .frog-belly { animation: frog-gulp 4.2s; }
+  .frog.is-playing .frog-pupils { animation: frog-watch 4.2s; }
+}
+@keyframes frog-tongue {
+  0%, 36% { transform: scaleX(0); animation-timing-function: ease-out; }
+  42% { transform: scaleX(1); animation-timing-function: ease-in; }
+  54%, 100% { transform: scaleX(0); }
+}
+@keyframes frog-tip {
+  0%, 36% { transform: translateX(-278px); opacity: 0; animation-timing-function: ease-out; }
+  36.1% { opacity: 1; }
+  42% { transform: translateX(0); animation-timing-function: ease-in; }
+  53.9% { opacity: 1; }
+  54%, 100% { transform: translateX(-278px); opacity: 0; }
+}
+@keyframes frog-plane {
+  0% { transform: translate(455px, 50px); animation-timing-function: ease-in-out; }
+  12% { transform: translate(478px, 70px); animation-timing-function: ease-in-out; }
+  24% { transform: translate(450px, 44px); animation-timing-function: ease-in-out; }
+  36% { transform: translate(485px, 56px); }
+  42% { transform: translate(470px, 62px); animation-timing-function: ease-in; }
+  53.9% { transform: translate(194px, 95px) rotate(-25deg); opacity: 1; }
+  54% { transform: translate(194px, 95px); opacity: 0; }
+  55%, 76% { transform: translate(560px, 36px); opacity: 0; }
+  77% { transform: translate(560px, 36px); opacity: 1; animation-timing-function: ease-out; }
+  100% { transform: translate(455px, 50px); opacity: 1; }
+}
+@keyframes frog-flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+@keyframes frog-gulp { 0%, 54% { transform: scale(1); } 58% { transform: scale(1.12, 1.18); } 64%, 100% { transform: scale(1); } }
+@keyframes frog-watch { 0%, 70% { transform: scaleY(1); } 73% { transform: scaleY(.1); } 76%, 100% { transform: scaleY(1); } }
